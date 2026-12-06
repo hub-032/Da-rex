@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>DatRex — Dashboard</title>
+  <title>Apex — Dashboard</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -133,7 +133,7 @@
         } else if (tx.type === 'external') {
           title = `To Bank · ${tx.toAccountName || tx.toBank || 'External'}`;
         } else if (tx.type === 'internal') {
-          title = `To DatRex User`;
+          title = `To Apex User`;   // ← changed from "To DatRex User"
         } else {
           title = `Sent · ${tx.type}`;
         }
@@ -156,4 +156,4 @@
     }
   </script>
 </body>
-</html>
+</html>cd 
