@@ -1,5 +1,5 @@
 // ============================================
-// DatRex — Dynamic shell injector + transfer wizard
+// Apex — Dynamic shell injector + transfer wizard
 // ============================================
 
 (function() {
@@ -32,7 +32,7 @@
     sidebar.innerHTML = `
       <div class="sb-brand">
         <i class="fa-solid fa-shield-halved"></i>
-        <div>${STB_BRAND_SHORT}<small>${STB_BRAND}</small></div>
+        <div>APEX<small>APEX RECOVERY AGENCY</small></div>
       </div>
       <nav class="sb-nav">
         ${NAV.map(n => `
@@ -59,7 +59,7 @@
         <button class="tb-menu" id="tbMenu"><i class="fa-solid fa-bars"></i></button>
         <div class="tb-title">
           ${NAV.find(n => n.href === page)?.label || 'Dashboard'}
-          <small>${STB_BRAND}</small>
+          <small>APEX RECOVERY AGENCY</small>
         </div>
       </div>
       <div class="tb-right">
