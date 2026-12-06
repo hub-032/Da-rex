@@ -1,5 +1,5 @@
 // ============================================
-// DatRex Recovery Agency — shared Firebase config
+// Apex Recovery Agency — shared Firebase config
 // ============================================
 
 const firebaseConfig = {
@@ -17,8 +17,8 @@ const auth = firebase.auth();
 const db   = firebase.firestore();
 
 const STB_ADMIN_EMAIL  = 'enjoygfd42@gmail.com';
-const STB_BRAND        = 'DatRex Recovery Agency';
-const STB_BRAND_SHORT  = 'DatRex';
+const STB_BRAND        = 'Apex Recovery Agency';
+const STB_BRAND_SHORT  = 'Apex';
 
 const STB_C = {
   users:         'users',
@@ -50,10 +50,12 @@ function stbGenReference() {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   const r = Math.floor(1000 + Math.random() * 9000);
-  return `DRX-${y}${m}${day}-${r}`;
+  // Changed DRX to APX for new references
+  return `APX-${y}${m}${day}-${r}`;
 }
 
 async function stbHashPin(pin) {
+  // IMPORTANT: Do NOT change 'datarex$' here. It will break existing user PINs.
   const buf = new TextEncoder().encode('datarex$' + pin + '$v1');
   const h   = await crypto.subtle.digest('SHA-256', buf);
   return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, '0')).join('');
