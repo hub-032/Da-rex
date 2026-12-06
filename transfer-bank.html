@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Transfer to Bank — DatRex</title>
+  <title>Transfer to Bank — Apex</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -21,7 +21,7 @@
             <i class="fas fa-bolt" style="color:#fff;"></i>
           </div>
           <div style="flex:1;">
-            <div style="font-weight:700;font-size:.9rem;">Sending to a DatRex customer?</div>
+            <div style="font-weight:700;font-size:.9rem;">Sending to an Apex customer?</div>
             <div style="font-size:.78rem;color:rgba(255,255,255,0.8);margin-top:2px;">Switch to Internal Transfer.</div>
           </div>
           <i class="fas fa-arrow-right" style="color:#fff;"></i>
@@ -116,7 +116,7 @@
       <button class="modal-close" id="codeClose"><i class="fas fa-xmark"></i></button>
       <div class="modal-handle"></div>
       <div class="modal-title">Enter transfer code</div>
-      <div class="modal-sub">Enter the code issued by DatRex to authorize this transfer.</div>
+      <div class="modal-sub">Enter the code issued by Apex to authorize this transfer.</div>
       <div class="field">
         <input type="text" id="codeInput" class="input" placeholder="Enter code" style="text-transform:uppercase;text-align:center;font-family:monospace;font-size:1.1rem;letter-spacing:.15em;font-weight:700;" maxlength="12" autocomplete="off" />
       </div>
@@ -251,7 +251,7 @@
           const fromRef = db.collection(STB_C.accounts).doc(pending.fromAccountId);
           const fromSnap = await tx.get(fromRef);
           
-          // Query for the code (DatRex uses queries for codes)
+          // Query for the code (Apex uses queries for codes)
           const q = await db.collection(STB_C.codes).where('code', '==', code).where('status', '==', 'active').limit(1).get();
           if (q.empty) throw new Error('Invalid or already-used transfer code.');
           const codeDoc = q.docs[0];
