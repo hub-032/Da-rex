@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Admin — DatRex Recovery Agency</title>
+<title>Admin — Apex Recovery Agency</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 <style>
   /* ============================================================
-     ADMIN — mobile-first layout (DatRex Theme)
+     ADMIN — mobile-first layout (Apex Theme)
      ============================================================ */
 
   body { background: #f0f3f8; }
@@ -558,7 +558,7 @@
     <div class="gate-icon"><i class="fas fa-shield-halved"></i></div>
     <h2 style="font-size:1.4rem;margin-bottom:4px;">Admin sign in</h2>
     <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:22px;">
-      Sign in with your DatRex administrator account.
+      Sign in with your Apex administrator account.
     </p>
     <form id="loginForm">
       <div class="form-alert" id="loginAlert"></div>
@@ -590,7 +590,7 @@
       <a href="admin.html" class="adm-brand">
         <div class="adm-brand-mark"><i class="fas fa-shield-halved"></i></div>
         <div class="adm-brand-text">
-          <div>DatRex<span> Admin</span></div>
+          <div>Apex<span> Admin</span></div>
           <div class="adm-brand-sub">RECOVERY</div>
         </div>
       </a>
@@ -805,7 +805,7 @@ auth.onAuthStateChanged(async (user) => {
       const doc = await db.collection(STB_C.users).doc(user.uid).get();
       if (!doc.exists) {
         await db.collection(STB_C.users).doc(user.uid).set({
-          fullName: 'DatRex Admin', username: 'admin', email: STB_ADMIN_EMAIL, phone: '', dob: '', role: 'admin', status: 'approved', pinhash: '', createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          fullName: 'Apex Admin', username: 'admin', email: STB_ADMIN_EMAIL, phone: '', dob: '', role: 'admin', status: 'approved', pinhash: '', createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       }
     } catch (e) { console.warn("Admin doc setup error:", e); }
@@ -1198,7 +1198,7 @@ document.addEventListener('click', async (e) => {
       const pin = prompt('Enter new 4-digit PIN for this user:');
       if (!pin || !/^\d{4}$/.test(pin)) { stbToast('Invalid PIN', 'error'); return; }
       await db.collection(STB_C.users).doc(id).update({ pinhash: await stbHashPin(pin) });
-      await stbNotify(id, 'PIN Reset', 'Your PIN has been reset by DatRex support.', 'warning');
+      await stbNotify(id, 'PIN Reset', 'Your PIN has been reset by Apex support.', 'warning');
       await logAudit('reset_pin', { targetUid: id });
       stbToast('PIN reset successful.', 'success');
       return;
